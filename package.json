@@ -7,10 +7,13 @@
     "dev": "vite",
     "build": "tsc -b && vite build",
     "lint": "oxlint",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "postinstall": "patch-package"
   },
   "dependencies": {
     "@corbe30/fortune-excel": "^2.3.5",
+    "@fontsource/carlito": "^5.3.1",
+    "@fortune-sheet/core": "^1.0.4",
     "@fortune-sheet/react": "^1.0.4",
     "@tiptap/extension-highlight": "^3.35.2",
     "@tiptap/extension-image": "^3.35.2",
@@ -23,6 +26,7 @@
     "docx": "^9.16.2",
     "exceljs": "^4.4.0",
     "file-saver": "^2.0.5",
+    "jszip": "^3.10.2",
     "mammoth": "^1.13.1",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"
@@ -34,6 +38,7 @@
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^6.3.1",
     "oxlint": "^1.97.0",
+    "patch-package": "^8.0.1",
     "typescript": "~7.0.2",
     "vite": "^8.4.3"
   }

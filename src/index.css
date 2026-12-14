@@ -73,3 +73,8 @@ button { font: inherit; }
   .page-area { padding: 0; overflow: visible; }
   .page { box-shadow: none; padding: 0; max-width: none; min-height: 0; }
 }
+
+/* Табличный редактор */
+.sheet-frame { position: absolute; inset: 0; }
+.btn.primary.sheets { background: #16a34a; border-color: #16a34a; }
+.btn.primary.sheets:hover { background: #15803d; }

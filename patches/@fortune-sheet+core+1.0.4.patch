@@ -1,0 +1,28 @@
+diff --git a/node_modules/@fortune-sheet/core/dist/index.esm.js b/node_modules/@fortune-sheet/core/dist/index.esm.js
+index 5c9820b..c9ea5a9 100644
+--- a/node_modules/@fortune-sheet/core/dist/index.esm.js
++++ b/node_modules/@fortune-sheet/core/dist/index.esm.js
+@@ -60375,7 +60375,8 @@ function normalizedCellAttr(cell, attr) {
+   } else if (attr.substring(0, 2) === "bs") {
+     value || (value = "none");
+   } else if (attr === "ht" || attr === "vt") {
+-    var defaultValue = attr === "ht" ? "1" : "0";
++    // office-suite: как в Excel, числа без явного выравнивания — по правому краю
++    var defaultValue = attr === "ht" ? (_.isNil(value) && cell && typeof cell.v === "number" ? "2" : "1") : "0";
+     value = !_.isNil(value) ? value.toString() : defaultValue;
+     if (["0", "1", "2"].indexOf(value.toString()) === -1) {
+       value = defaultValue;
+diff --git a/node_modules/@fortune-sheet/core/dist/index.js b/node_modules/@fortune-sheet/core/dist/index.js
+index 04113a1..5cf0feb 100644
+--- a/node_modules/@fortune-sheet/core/dist/index.js
++++ b/node_modules/@fortune-sheet/core/dist/index.js
+@@ -60385,7 +60385,8 @@ function normalizedCellAttr(cell, attr) {
+   } else if (attr.substring(0, 2) === "bs") {
+     value || (value = "none");
+   } else if (attr === "ht" || attr === "vt") {
+-    var defaultValue = attr === "ht" ? "1" : "0";
++    // office-suite: как в Excel, числа без явного выравнивания — по правому краю
++    var defaultValue = attr === "ht" ? (_.isNil(value) && cell && typeof cell.v === "number" ? "2" : "1") : "0";
+     value = !___default['default'].isNil(value) ? value.toString() : defaultValue;
+     if (["0", "1", "2"].indexOf(value.toString()) === -1) {
+       value = defaultValue;

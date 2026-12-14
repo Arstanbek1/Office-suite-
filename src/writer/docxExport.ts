@@ -159,10 +159,12 @@ function tableFrom(node: JSONContent, ctx: Ctx): Table {
     children: (row.content ?? []).map((cell) => {
       const children = (cell.content ?? []).flatMap((c) => convertBlock(c, ctx));
       const colwidth = cell.attrs?.colwidth?.[0];
+      const colspan: number = cell.attrs?.colspan ?? 1;
+      const rowspan: number = cell.attrs?.rowspan ?? 1;
       return new TableCell({
         children: children.length ? children : [new Paragraph('')],
-        columnSpan: cell.attrs?.colspan > 1 ? cell.attrs.colspan : undefined,
-        rowSpan: cell.attrs?.rowspan > 1 ? cell.attrs.rowspan : undefined,
+        columnSpan: colspan > 1 ? colspan : undefined,
+        rowSpan: rowspan > 1 ? rowspan : undefined,
         width: colwidth ? { size: Math.round(colwidth * 15), type: WidthType.DXA } : undefined,
         shading: cell.type === 'tableHeader' ? { type: ShadingType.CLEAR, fill: 'F3F4F6', color: 'auto' } : undefined,
         borders: { top: border, bottom: border, left: border, right: border },
