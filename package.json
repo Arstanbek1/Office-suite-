@@ -1,0 +1,40 @@
+{
+  "name": "office-suite",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -b && vite build",
+    "lint": "oxlint",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@corbe30/fortune-excel": "^2.3.5",
+    "@fortune-sheet/react": "^1.0.4",
+    "@tiptap/extension-highlight": "^3.35.2",
+    "@tiptap/extension-image": "^3.35.2",
+    "@tiptap/extension-table": "^3.35.2",
+    "@tiptap/extension-text-align": "^3.35.2",
+    "@tiptap/extension-text-style": "^3.35.2",
+    "@tiptap/pm": "^3.35.2",
+    "@tiptap/react": "^3.35.2",
+    "@tiptap/starter-kit": "^3.35.2",
+    "docx": "^9.16.2",
+    "exceljs": "^4.4.0",
+    "file-saver": "^2.0.5",
+    "mammoth": "^1.13.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@types/file-saver": "^2.0.7",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "oxlint": "^1.97.0",
+    "typescript": "~7.0.2",
+    "vite": "^8.4.3"
+  }
+}

@@ -1,0 +1,75 @@
+* { box-sizing: border-box; }
+html, body, #root { height: 100%; margin: 0; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  color: #1f2328; background: #f3f4f6;
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+}
+button { font: inherit; }
+.muted { color: #6b7280; }
+.loading { padding: 2rem; }
+
+/* Главный экран */
+.home { max-width: 720px; margin: 0 auto; padding: 3rem 1rem; text-align: center; }
+.home h1 { margin: 0 0 .25rem; font-size: 2.2rem; }
+.home-cards { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; margin-top: 2rem; }
+.card { width: 220px; padding: 1.5rem; border: 1px solid #e5e7eb; border-radius: 14px; background: #fff;
+  display: flex; flex-direction: column; align-items: center; gap: .5rem; cursor: pointer; transition: box-shadow .15s; }
+.card:hover { box-shadow: 0 6px 20px rgba(0,0,0,.08); }
+.card-icon { width: 56px; height: 56px; border-radius: 12px; color: #fff; font-weight: 700; font-size: 1.6rem;
+  display: grid; place-items: center; }
+.card.writer .card-icon { background: #2563eb; }
+.card.sheets .card-icon { background: #16a34a; }
+.card-title { font-weight: 600; font-size: 1.1rem; }
+
+/* Общая оболочка приложения */
+.shell { height: 100%; display: flex; flex-direction: column; }
+.appbar { display: flex; align-items: center; gap: .5rem; padding: .4rem .75rem; background: #fff;
+  border-bottom: 1px solid #e5e7eb; flex-wrap: wrap; }
+.appbar .title { font-weight: 600; margin-right: auto; display: flex; align-items: center; gap: .5rem; min-width: 0; }
+.appbar .title input { border: 1px solid transparent; border-radius: 6px; padding: .2rem .4rem; font: inherit; font-weight: 600;
+  min-width: 0; width: 16ch; }
+.appbar .title input:hover, .appbar .title input:focus { border-color: #d1d5db; outline: none; }
+.btn { border: 1px solid #d1d5db; background: #fff; border-radius: 8px; padding: .35rem .7rem; cursor: pointer; white-space: nowrap; }
+.btn:hover { background: #f3f4f6; }
+.btn.primary { background: #2563eb; color: #fff; border-color: #2563eb; }
+.btn.primary:hover { background: #1d4ed8; }
+.status { font-size: .8rem; color: #6b7280; }
+
+/* Панель форматирования текстового редактора */
+.toolbar { display: flex; flex-wrap: wrap; gap: 2px; align-items: center; padding: .3rem .5rem; background: #fff;
+  border-bottom: 1px solid #e5e7eb; position: sticky; top: 0; z-index: 5; }
+.toolbar .sep { width: 1px; height: 22px; background: #e5e7eb; margin: 0 4px; }
+.tb { min-width: 32px; height: 32px; border: 1px solid transparent; background: none; border-radius: 6px; cursor: pointer; padding: 0 6px; }
+.tb:hover { background: #f3f4f6; }
+.tb.active { background: #dbeafe; border-color: #bfdbfe; }
+.tb:disabled { opacity: .4; cursor: default; }
+.toolbar select { height: 32px; border: 1px solid #d1d5db; border-radius: 6px; background: #fff; padding: 0 4px; }
+.toolbar input[type=color] { width: 32px; height: 28px; border: none; padding: 0; background: none; cursor: pointer; }
+
+/* «Лист бумаги» */
+.page-area { flex: 1; overflow: auto; padding: 1.5rem .5rem; }
+.page { background: #fff; max-width: 816px; min-height: 1056px; margin: 0 auto; padding: 72px 96px;
+  box-shadow: 0 1px 4px rgba(0,0,0,.12); }
+@media (max-width: 700px) { .page { padding: 24px 18px; min-height: 70vh; } .page-area { padding: .5rem 0; } }
+.page .ProseMirror { outline: none; min-height: 600px; font-family: Calibri, Carlito, Arial, sans-serif; font-size: 11pt; line-height: 1.4; }
+.page .ProseMirror p { margin: 0 0 .6em; }
+.page .ProseMirror img { max-width: 100%; height: auto; }
+.page .ProseMirror img.ProseMirror-selectednode { outline: 2px solid #2563eb; }
+.page .ProseMirror table { border-collapse: collapse; width: 100%; margin: .5em 0; table-layout: fixed; }
+.page .ProseMirror td, .page .ProseMirror th { border: 1px solid #9ca3af; padding: 4px 6px; vertical-align: top; position: relative; }
+.page .ProseMirror th { background: #f3f4f6; }
+.page .ProseMirror .selectedCell::after { content: ""; position: absolute; inset: 0; background: rgba(37,99,235,.15); pointer-events: none; }
+.page .ProseMirror .column-resize-handle { position: absolute; right: -2px; top: 0; bottom: 0; width: 4px; background: #2563eb; }
+.page .ProseMirror blockquote { border-left: 3px solid #d1d5db; margin-left: 0; padding-left: 1em; color: #4b5563; }
+.page .ProseMirror pre { background: #f3f4f6; padding: .6em; border-radius: 6px; }
+
+/* Таблицы */
+.sheet-host { flex: 1; position: relative; min-height: 0; }
+
+@media print {
+  body { background: #fff; padding: 0; }
+  .appbar, .toolbar { display: none !important; }
+  .page-area { padding: 0; overflow: visible; }
+  .page { box-shadow: none; padding: 0; max-width: none; min-height: 0; }
+}
